@@ -149,11 +149,11 @@ public class TiersClient implements ClientModInitializer {
 
     public static void updateAllTags() {
         Minecraft.getInstance().execute(() -> {
-            readyPlayerProfiles.values().forEach(PlayerProfile::updateAppendingText);
+            readyPlayerProfiles.values().forEach(PlayerProfile::refreshExtraTierTags);
 
             if (ConfigScreen.ownProfile != null && ConfigScreen.defaultProfile != null) {
-                ConfigScreen.ownProfile.updateAppendingText();
-                ConfigScreen.defaultProfile.updateAppendingText();
+                ConfigScreen.ownProfile.refreshExtraTierTags();
+                ConfigScreen.defaultProfile.refreshExtraTierTags();
             }
             updateCaches();
         });

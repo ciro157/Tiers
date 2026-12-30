@@ -344,6 +344,13 @@ public class PlayerProfile {
         });
     }
 
+    public void refreshExtraTierTags() {
+        ExtraTierProviders.fetch(name).thenAccept(tags -> {
+            extraTierTags = tags;
+            updateAppendingText();
+        });
+    }
+
     public void updateAppendingText() {
         toAppendRight = Component.empty();
         toAppendLeft = Component.empty();
