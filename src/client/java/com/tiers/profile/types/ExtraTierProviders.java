@@ -19,6 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.TimeUnit;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -35,6 +36,13 @@ public final class ExtraTierProviders {
             .connectTimeout(Duration.ofSeconds(5))
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();
+
+    private static final long PLAYER_CACHE_TTL_MS = TimeUnit.MINUTES.toMillis(2);
+    private static final ConcurrentHashMap<String, CachedTags> PLAYER_CACHE = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<String, CompletableFuture<Component>> PLAYER_REQUESTS = new ConcurrentHashMap<>();
+
+    private record CachedTags(Component tags, long fetchedAt) {
+    }
 
     private static final long MCPVP_CACHE_TTL_MS = TimeUnit.MINUTES.toMillis(5);
     private static volatile JsonElement mcpvpCache;
@@ -62,6 +70,20 @@ public final class ExtraTierProviders {
             return CompletableFuture.completedFuture(Component.empty());
 
         String name = playerName.trim();
+        String key = name.toLowerCase(Locale.ROOT);
+        CachedTags cached = PLAYER_CACHE.get(key);
+        if (cached != null && System.currentTimeMillis() - cached.fetchedAt() < PLAYER_CACHE_TTL_MS)
+            return CompletableFuture.completedFuture(cached.tags().copy());
+
+        return PLAYER_REQUESTS.computeIfAbsent(key, ignored ->
+                fetchUncached(name).thenApply(tags -> {
+                    PLAYER_CACHE.put(key, new CachedTags(tags.copy(), System.currentTimeMillis()));
+                    return tags;
+                }).whenComplete((tags, error) -> PLAYER_REQUESTS.remove(key))
+        );
+    }
+
+    private static CompletableFuture<Component> fetchUncached(String name) {
         CompletableFuture<String> pvphq = lookupPvphq(name).exceptionally(error -> "");
         CompletableFuture<String> mcpvp = lookupMcpvp(name).exceptionally(error -> "");
         CompletableFuture<String> minemen = lookupMinemen(name).exceptionally(error -> "");
@@ -74,7 +96,6 @@ public final class ExtraTierProviders {
             return result;
         });
     }
-
     private static void appendTag(MutableComponent target, String value, int color) {
         if (value == null || value.isBlank())
             return;
