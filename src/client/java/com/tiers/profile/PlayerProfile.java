@@ -7,6 +7,7 @@ import com.tiers.misc.Mode;
 import com.tiers.profile.types.MCTiersProfile;
 import com.tiers.profile.types.PvPTiersProfile;
 import com.tiers.profile.types.SubtiersProfile;
+import com.tiers.profile.types.ExtraTierProviders;
 import com.tiers.profile.types.SuperProfile;
 import com.tiers.screens.ConfigScreen;
 import com.tiers.textures.ColorControl;
@@ -59,6 +60,7 @@ public class PlayerProfile {
     public MCTiersProfile profileMCTiers;
     public PvPTiersProfile profilePvPTiers;
     public SubtiersProfile profileSubtiers;
+    private volatile Component extraTierTags = Component.empty();
 
     public Component toAppendLeft = Component.empty();
     public Component toAppendRight = Component.empty();
@@ -334,6 +336,11 @@ public class PlayerProfile {
             profileMCTiers.setOnUpdate(this::updateAppendingText);
             profilePvPTiers.setOnUpdate(this::updateAppendingText);
             profileSubtiers.setOnUpdate(this::updateAppendingText);
+
+            ExtraTierProviders.fetch(name).thenAccept(tags -> {
+                extraTierTags = tags;
+                updateAppendingText();
+            });
         });
     }
 
@@ -356,6 +363,7 @@ public class PlayerProfile {
         else if (positionSubtiers == DisplayStatus.LEFT)
             toAppendLeft = updateProfileNameLeft(profileSubtiers, activeSubtiersMode);
 
+        toAppendRight = toAppendRight.copy().append(extraTierTags.copy());
         cachesDirty = true;
     }
 
