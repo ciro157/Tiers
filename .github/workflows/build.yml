@@ -1,6 +1,7 @@
 name: Build Tiers
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - "26.2"
