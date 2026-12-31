@@ -85,9 +85,9 @@ public class TiersClient implements ClientModInitializer {
     public static DisplayStatus positionSubtiers = DisplayStatus.OFF;
     public static Mode activeSubtiersMode = Mode.SUBTIERS_MINECART;
 
-    public static DisplayStatus positionPvphq = DisplayStatus.OFF;
-    public static DisplayStatus positionMcpvp = DisplayStatus.OFF;
-    public static DisplayStatus positionMinemen = DisplayStatus.OFF;
+    public static DisplayStatus positionPvphq = DisplayStatus.RIGHT;
+    public static DisplayStatus positionMcpvp = DisplayStatus.RIGHT;
+    public static DisplayStatus positionMinemen = DisplayStatus.RIGHT;
 
     public static KeyMapping autoDetectKey;
     public static KeyMapping openClosestPlayerProfile;
