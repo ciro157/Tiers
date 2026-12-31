@@ -4,6 +4,7 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonSyntaxException;
 import com.tiers.TiersClient;
+import com.tiers.profile.types.ExtraTierProviders;
 import com.tiers.textures.Icons;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.loader.api.FabricLoader;
@@ -40,6 +41,9 @@ public class ConfigManager {
         boolean toggleChat = TiersClient.toggleChat;
         boolean toggleAdaptiveSeparator = TiersClient.toggleAdaptiveSeparator;
         boolean toggleAutoKitDetect = TiersClient.toggleAutoKitDetect;
+        boolean pvphqEnabled = true;
+        boolean mcpvpEnabled = true;
+        boolean minemenEnabled = true;
         TiersClient.ModesTierDisplay displayMode = TiersClient.displayMode;
         Icons.Type activeIcons = TiersClient.activeIcons;
 
@@ -76,6 +80,9 @@ public class ConfigManager {
         TiersClient.toggleChat = config.toggleChat;
         TiersClient.toggleAdaptiveSeparator = config.toggleAdaptiveSeparator;
         TiersClient.toggleAutoKitDetect = config.toggleAutoKitDetect;
+        ExtraTierProviders.setPvphqEnabled(config.pvphqEnabled);
+        ExtraTierProviders.setMcpvpEnabled(config.mcpvpEnabled);
+        ExtraTierProviders.setMinemenEnabled(config.minemenEnabled);
 
         if (Arrays.stream(TiersClient.ModesTierDisplay.values()).toList().contains(config.displayMode))
             TiersClient.displayMode = config.displayMode;
@@ -162,6 +169,9 @@ public class ConfigManager {
         config.toggleChat = TiersClient.toggleChat;
         config.toggleAdaptiveSeparator = TiersClient.toggleAdaptiveSeparator;
         config.toggleAutoKitDetect = TiersClient.toggleAutoKitDetect;
+        config.pvphqEnabled = ExtraTierProviders.isPvphqEnabled();
+        config.mcpvpEnabled = ExtraTierProviders.isMcpvpEnabled();
+        config.minemenEnabled = ExtraTierProviders.isMinemenEnabled();
         config.displayMode = TiersClient.displayMode;
         config.activeIcons = TiersClient.activeIcons;
 
@@ -186,6 +196,9 @@ public class ConfigManager {
         TiersClient.toggleChat = DEFAULT_CONFIG.toggleChat;
         TiersClient.toggleAdaptiveSeparator = DEFAULT_CONFIG.toggleAdaptiveSeparator;
         TiersClient.toggleAutoKitDetect = DEFAULT_CONFIG.toggleAutoKitDetect;
+        ExtraTierProviders.setPvphqEnabled(true);
+        ExtraTierProviders.setMcpvpEnabled(true);
+        ExtraTierProviders.setMinemenEnabled(true);
         TiersClient.displayMode = DEFAULT_CONFIG.displayMode;
         TiersClient.activeIcons = DEFAULT_CONFIG.activeIcons;
 

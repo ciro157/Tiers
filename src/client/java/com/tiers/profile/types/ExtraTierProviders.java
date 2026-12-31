@@ -58,6 +58,17 @@ public final class ExtraTierProviders {
             "Pearl Fight"
     );
 
+    private static volatile boolean pvphqEnabled = true;
+    private static volatile boolean mcpvpEnabled = true;
+    private static volatile boolean minemenEnabled = true;
+
+    public static boolean isPvphqEnabled() { return pvphqEnabled; }
+    public static boolean isMcpvpEnabled() { return mcpvpEnabled; }
+    public static boolean isMinemenEnabled() { return minemenEnabled; }
+    public static void setPvphqEnabled(boolean value) { pvphqEnabled = value; PLAYER_CACHE.clear(); }
+    public static void setMcpvpEnabled(boolean value) { mcpvpEnabled = value; PLAYER_CACHE.clear(); }
+    public static void setMinemenEnabled(boolean value) { minemenEnabled = value; PLAYER_CACHE.clear(); }
+
     private ExtraTierProviders() {
     }
 
@@ -84,9 +95,9 @@ public final class ExtraTierProviders {
     }
 
     private static CompletableFuture<Component> fetchUncached(String name) {
-        CompletableFuture<String> pvphq = lookupPvphq(name).exceptionally(error -> "");
-        CompletableFuture<String> mcpvp = lookupMcpvp(name).exceptionally(error -> "");
-        CompletableFuture<String> minemen = lookupMinemen(name).exceptionally(error -> "");
+        CompletableFuture<String> pvphq = pvphqEnabled ? lookupPvphq(name).exceptionally(error -> "") : CompletableFuture.completedFuture("");
+        CompletableFuture<String> mcpvp = mcpvpEnabled ? lookupMcpvp(name).exceptionally(error -> "") : CompletableFuture.completedFuture("");
+        CompletableFuture<String> minemen = minemenEnabled ? lookupMinemen(name).exceptionally(error -> "") : CompletableFuture.completedFuture("");
 
         return CompletableFuture.allOf(pvphq, mcpvp, minemen).thenApply(ignored -> {
             MutableComponent result = Component.empty();
@@ -99,7 +110,7 @@ public final class ExtraTierProviders {
     private static void appendTag(MutableComponent target, String value, int color) {
         if (value == null || value.isBlank())
             return;
-        target.append(Component.literal("  [" + value + "]")
+        target.append(Component.literal("  | " + value)
                 .setStyle(Style.EMPTY.withColor(color)));
     }
 
@@ -136,7 +147,7 @@ public final class ExtraTierProviders {
                             bestKit = primitive(ranked, "gametypeName");
                         }
                     }
-                    return bestTier == null ? "" : "PVPHQ " + bestTier + kitSuffix(bestKit);
+                    return bestTier == null ? "" : bestTier;
                 });
     }
 
@@ -145,7 +156,7 @@ public final class ExtraTierProviders {
             if (data == null)
                 return "";
             String bestTier = findMcpvpTier(data, name);
-            return bestTier == null ? "" : "MCPvP " + bestTier;
+            return bestTier == null ? "" : bestTier;
         });
     }
 
@@ -276,7 +287,7 @@ public final class ExtraTierProviders {
                             }
                         }
                     }
-                    return bestTier == null ? "" : "Minemen " + bestTier + kitSuffix(bestKit);
+                    return bestTier == null ? "" : bestTier;
                 });
     }
 

@@ -9,6 +9,7 @@ import com.tiers.profile.Status;
 import com.tiers.profile.types.MCTiersProfile;
 import com.tiers.profile.types.PvPTiersProfile;
 import com.tiers.profile.types.SubtiersProfile;
+import com.tiers.profile.types.ExtraTierProviders;
 import com.tiers.textures.ColorControl;
 import com.tiers.textures.Icons;
 import net.fabricmc.loader.api.FabricLoader;
@@ -67,6 +68,9 @@ public class ConfigScreen extends Screen {
     private Button activeRightMode;
     private Button activeLeftMode;
     private Button enableOwnProfile;
+    private Button togglePvphq;
+    private Button toggleMcpvp;
+    private Button toggleMinemen;
     private boolean buttonsReady;
 
     private int centerX;
@@ -236,6 +240,22 @@ public class ConfigScreen extends Screen {
         }).bounds(width / 2 - 90, distance + 75, 180, 20).tooltip(Tooltip.create(Component.literal((TiersClient.toggleAutoKitDetect ?
                 "Disable auto kit detect: you will need to press " + autoDetectKitBoundKey + " to auto-detect the current gamemode" :
                 "Enable auto kit detect: Tiers will always scan your inventory to display the current gamemode (instead of pressing " + autoDetectKitBoundKey + ")")))).build();
+
+        togglePvphq = Button.builder(Component.literal("PVPHQ: " + (ExtraTierProviders.isPvphqEnabled() ? "ON" : "OFF")), button -> {
+            ExtraTierProviders.setPvphqEnabled(!ExtraTierProviders.isPvphqEnabled());
+            button.setMessage(Component.literal("PVPHQ: " + (ExtraTierProviders.isPvphqEnabled() ? "ON" : "OFF")));
+            ConfigManager.saveConfig();
+        }).bounds(centerX - 150, distance + 175, 96, 20).build();
+        toggleMcpvp = Button.builder(Component.literal("MCPvP: " + (ExtraTierProviders.isMcpvpEnabled() ? "ON" : "OFF")), button -> {
+            ExtraTierProviders.setMcpvpEnabled(!ExtraTierProviders.isMcpvpEnabled());
+            button.setMessage(Component.literal("MCPvP: " + (ExtraTierProviders.isMcpvpEnabled() ? "ON" : "OFF")));
+            ConfigManager.saveConfig();
+        }).bounds(centerX - 48, distance + 175, 96, 20).build();
+        toggleMinemen = Button.builder(Component.literal("Minemen: " + (ExtraTierProviders.isMinemenEnabled() ? "ON" : "OFF")), button -> {
+            ExtraTierProviders.setMinemenEnabled(!ExtraTierProviders.isMinemenEnabled());
+            button.setMessage(Component.literal("Minemen: " + (ExtraTierProviders.isMinemenEnabled() ? "ON" : "OFF")));
+            ConfigManager.saveConfig();
+        }).bounds(centerX + 54, distance + 175, 96, 20).build();
 
         if (ownProfile.status == Status.READY) {
             enableOwnProfile = Button.builder(Icons.CYCLE, (buttonWidget) -> {
@@ -435,7 +455,7 @@ public class ConfigScreen extends Screen {
         updateActiveButtonsState();
         buttonsReady = true;
 
-        Stream.of(toggleMod, toggleRegion, toggleIcons, togglePeak, toggleTab, toggleChat, toggleSeparatorMode, cycleDisplayMode, autoKitDetect, clearPlayerCache, resetSettings, leftMCTiers, centerMCTiers, rightMCTiers, leftPvPTiers, centerPvPTiers, rightPvPTiers, leftSubtiers, centerSubtiers, rightSubtiers, activeRightMode, activeLeftMode, enableOwnProfile, useClassicIcons, usePvPTiersIcons, useMCTiersIcons)
+        Stream.of(toggleMod, toggleRegion, toggleIcons, togglePeak, toggleTab, toggleChat, toggleSeparatorMode, cycleDisplayMode, autoKitDetect, togglePvphq, toggleMcpvp, toggleMinemen, clearPlayerCache, resetSettings, leftMCTiers, centerMCTiers, rightMCTiers, leftPvPTiers, centerPvPTiers, rightPvPTiers, leftSubtiers, centerSubtiers, rightSubtiers, activeRightMode, activeLeftMode, enableOwnProfile, useClassicIcons, usePvPTiersIcons, useMCTiersIcons)
                 .forEach(this::addRenderableWidget);
     }
 
@@ -448,6 +468,9 @@ public class ConfigScreen extends Screen {
         toggleSeparatorMode.active = TiersClient.toggleMod;
         cycleDisplayMode.active = TiersClient.toggleMod;
         autoKitDetect.active = TiersClient.toggleMod;
+        togglePvphq.active = TiersClient.toggleMod;
+        toggleMcpvp.active = TiersClient.toggleMod;
+        toggleMinemen.active = TiersClient.toggleMod;
         leftMCTiers.active = TiersClient.toggleMod;
         centerMCTiers.active = TiersClient.toggleMod;
         rightMCTiers.active = TiersClient.toggleMod;
