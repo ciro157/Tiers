@@ -44,9 +44,6 @@ public class ConfigManager {
         boolean pvphqEnabled = true;
         boolean mcpvpEnabled = true;
         boolean minemenEnabled = true;
-        int pvphqColor = 0x55DDEE;
-        int mcpvpColor = 0xFFB84D;
-        int minemenColor = 0xC58BFF;
         TiersClient.DisplayStatus positionPvphq = TiersClient.DisplayStatus.RIGHT;
         TiersClient.DisplayStatus positionMcpvp = TiersClient.DisplayStatus.RIGHT;
         TiersClient.DisplayStatus positionMinemen = TiersClient.DisplayStatus.RIGHT;
@@ -90,7 +87,6 @@ public class ConfigManager {
         ExtraTierProviders.setPvphqEnabled(config.pvphqEnabled);
         ExtraTierProviders.setMcpvpEnabled(config.mcpvpEnabled);
         ExtraTierProviders.setMinemenEnabled(config.minemenEnabled);
-        ExtraTierProviders.setColors(config.pvphqColor, config.mcpvpColor, config.minemenColor);
         if (!config.extraTierPositionsConfigured) {
             config.positionPvphq = TiersClient.DisplayStatus.RIGHT;
             config.positionMcpvp = TiersClient.DisplayStatus.RIGHT;
@@ -189,9 +185,6 @@ public class ConfigManager {
         config.pvphqEnabled = ExtraTierProviders.isPvphqEnabled();
         config.mcpvpEnabled = ExtraTierProviders.isMcpvpEnabled();
         config.minemenEnabled = ExtraTierProviders.isMinemenEnabled();
-        config.pvphqColor = ExtraTierProviders.getPvphqColor();
-        config.mcpvpColor = ExtraTierProviders.getMcpvpColor();
-        config.minemenColor = ExtraTierProviders.getMinemenColor();
         config.positionPvphq = TiersClient.positionPvphq;
         config.extraTierPositionsConfigured = true;
         config.positionMcpvp = TiersClient.positionMcpvp;
@@ -223,7 +216,6 @@ public class ConfigManager {
         ExtraTierProviders.setPvphqEnabled(true);
         ExtraTierProviders.setMcpvpEnabled(true);
         ExtraTierProviders.setMinemenEnabled(true);
-        ExtraTierProviders.setColors(0x55DDEE, 0xFFB84D, 0xC58BFF);
         TiersClient.positionPvphq = TiersClient.DisplayStatus.OFF;
         TiersClient.positionMcpvp = TiersClient.DisplayStatus.OFF;
         TiersClient.positionMinemen = TiersClient.DisplayStatus.OFF;
