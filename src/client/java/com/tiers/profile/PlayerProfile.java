@@ -370,7 +370,15 @@ public class PlayerProfile {
         else if (positionSubtiers == DisplayStatus.LEFT)
             toAppendLeft = updateProfileNameLeft(profileSubtiers, activeSubtiersMode);
 
-        toAppendRight = toAppendRight.copy().append(extraTierTags.copy());
+        Component pvphqTag = ExtraTierProviders.getProviderTag(extraTierTags, 0);
+        Component mcpvpTag = ExtraTierProviders.getProviderTag(extraTierTags, 1);
+        Component minemenTag = ExtraTierProviders.getProviderTag(extraTierTags, 2);
+        if (positionPvphq == DisplayStatus.LEFT) toAppendLeft = toAppendLeft.copy().append(pvphqTag);
+        else if (positionPvphq == DisplayStatus.RIGHT) toAppendRight = toAppendRight.copy().append(pvphqTag);
+        if (positionMcpvp == DisplayStatus.LEFT) toAppendLeft = toAppendLeft.copy().append(mcpvpTag);
+        else if (positionMcpvp == DisplayStatus.RIGHT) toAppendRight = toAppendRight.copy().append(mcpvpTag);
+        if (positionMinemen == DisplayStatus.LEFT) toAppendLeft = toAppendLeft.copy().append(minemenTag);
+        else if (positionMinemen == DisplayStatus.RIGHT) toAppendRight = toAppendRight.copy().append(minemenTag);
         cachesDirty = true;
     }
 
