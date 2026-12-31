@@ -144,7 +144,7 @@ public class GameMode {
         return 0;
     }
 
-    private int getTierColor(String tier) {
+    public static int getTierColor(String tier) {
         if (tier.contains("R"))
             return ColorControl.getColor("retired");
         return ColorControl.getColor(tier.toLowerCase(Locale.ROOT));
