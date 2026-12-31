@@ -1,6 +1,8 @@
 package com.tiers.profile.types;
 
 import com.tiers.TiersClient;
+import com.tiers.misc.Mode;
+import com.tiers.profile.GameMode;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
@@ -63,28 +65,48 @@ public final class ExtraTierProviders {
     private static volatile boolean pvphqEnabled = true;
     private static volatile boolean mcpvpEnabled = true;
     private static volatile boolean minemenEnabled = true;
-    private static volatile int pvphqColor = 0x55DDEE;
-    private static volatile int mcpvpColor = 0xFFB84D;
-    private static volatile int minemenColor = 0xC58BFF;
-    private static final int[] COLOR_PALETTE = {0x55DDEE, 0xFFB84D, 0xC58BFF, 0x66CC88, 0xFF6B6B, 0xF2D15C, 0xFFFFFF};
-
     public static boolean isPvphqEnabled() { return pvphqEnabled; }
     public static boolean isMcpvpEnabled() { return mcpvpEnabled; }
     public static boolean isMinemenEnabled() { return minemenEnabled; }
-    public static int getPvphqColor() { return pvphqColor; }
-    public static int getMcpvpColor() { return mcpvpColor; }
-    public static int getMinemenColor() { return minemenColor; }
-    public static int cyclePvphqColor() { return pvphqColor = nextColor(pvphqColor); }
-    public static int cycleMcpvpColor() { return mcpvpColor = nextColor(mcpvpColor); }
-    public static int cycleMinemenColor() { return minemenColor = nextColor(minemenColor); }
-    public static void setColors(int pvphq, int mcpvp, int minemen) { pvphqColor = pvphq; mcpvpColor = mcpvp; minemenColor = minemen; PLAYER_CACHE.clear(); }
-    private static int nextColor(int current) { for (int i = 0; i < COLOR_PALETTE.length; i++) if (COLOR_PALETTE[i] == current) return COLOR_PALETTE[(i + 1) % COLOR_PALETTE.length]; return COLOR_PALETTE[0]; }
+
+    private static final char KIT_SEPARATOR = '\u001f';
+
     public static Component getProviderTag(Component tags, int index) {
         if (tags == null) return Component.empty();
         String[] values = tags.getString().split("§§", -1);
         if (index >= values.length || values[index].isBlank()) return Component.empty();
-        int color = switch (index) { case 0 -> pvphqColor; case 1 -> mcpvpColor; default -> minemenColor; };
-        return Component.empty().append(TiersClient.activePvPTiersMode.getIcon()).append(Component.literal(" " + values[index]).setStyle(Style.EMPTY.withColor(color)));
+
+        String[] tierAndKit = values[index].split(String.valueOf(KIT_SEPARATOR), 2);
+        String tier = tierAndKit[0].trim().toUpperCase(Locale.ROOT);
+        String kit = tierAndKit.length > 1 ? tierAndKit[1] : "";
+        int color = GameMode.getTierColor(tier.toLowerCase(Locale.ROOT));
+        MutableComponent result = Component.empty();
+        Mode mode = modeForKit(kit);
+        if (mode != null)
+            result.append(mode.getIconTag()).append(Component.literal(" "));
+        return result.append(Component.literal(tier).setStyle(Style.EMPTY.withColor(color)));
+    }
+
+    private static String withKit(String tier, String kit) {
+        return tier == null || tier.isBlank() ? "" : tier + KIT_SEPARATOR + (kit == null ? "" : kit);
+    }
+
+    private static Mode modeForKit(String kit) {
+        if (kit == null || kit.isBlank()) return null;
+        String normalized = kit.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
+        return switch (normalized) {
+            case "crystal", "crystalpvp" -> Mode.PVPTIERS_CRYSTAL;
+            case "sword" -> Mode.PVPTIERS_SWORD;
+            case "uhc", "shieldlessuhc" -> Mode.PVPTIERS_UHC;
+            case "pot", "potion", "netheritepotion", "diamondpotion", "nethpot" -> Mode.PVPTIERS_NETH_POT;
+            case "smp", "diamondsmp", "customsmp" -> Mode.PVPTIERS_SMP;
+            case "axe" -> Mode.PVPTIERS_AXE;
+            case "mace", "spearmace", "fireballmace" -> Mode.PVPTIERS_MACE;
+            case "spear elytra", "spearelytra", "elytra" -> Mode.SUBTIERS_ELYTRA;
+            case "creeper" -> Mode.SUBTIERS_CREEPER;
+            case "manhunt" -> Mode.SUBTIERS_MANHUNT;
+            default -> null;
+        };
     }
     public static void setPvphqEnabled(boolean value) { pvphqEnabled = value; PLAYER_CACHE.clear(); }
     public static void setMcpvpEnabled(boolean value) { mcpvpEnabled = value; PLAYER_CACHE.clear(); }
@@ -168,7 +190,7 @@ public final class ExtraTierProviders {
                             bestKit = primitive(ranked, "gametypeName");
                         }
                     }
-                    return bestTier == null ? "" : bestTier;
+                    return bestTier == null ? "" : withKit(bestTier, bestKit);
                 });
     }
 
@@ -177,7 +199,7 @@ public final class ExtraTierProviders {
             if (data == null)
                 return "";
             String bestTier = findMcpvpTier(data, name);
-            return bestTier == null ? "" : bestTier;
+            return bestTier == null ? "" : withKit(bestTier, "");
         });
     }
 
