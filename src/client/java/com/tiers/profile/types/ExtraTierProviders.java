@@ -1,5 +1,7 @@
 package com.tiers.profile.types;
 
+import com.tiers.TiersClient;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -82,7 +84,7 @@ public final class ExtraTierProviders {
         String[] values = tags.getString().split("§§", -1);
         if (index >= values.length || values[index].isBlank()) return Component.empty();
         int color = switch (index) { case 0 -> pvphqColor; case 1 -> mcpvpColor; default -> minemenColor; };
-        return Component.literal("  | " + values[index]).setStyle(Style.EMPTY.withColor(color));
+        return Component.empty().append(TiersClient.activePvPTiersMode.getIcon()).append(Component.literal(" " + values[index]).setStyle(Style.EMPTY.withColor(color)));
     }
     public static void setPvphqEnabled(boolean value) { pvphqEnabled = value; PLAYER_CACHE.clear(); }
     public static void setMcpvpEnabled(boolean value) { mcpvpEnabled = value; PLAYER_CACHE.clear(); }
