@@ -47,9 +47,9 @@ public class ConfigManager {
         int pvphqColor = 0x55DDEE;
         int mcpvpColor = 0xFFB84D;
         int minemenColor = 0xC58BFF;
-        TiersClient.DisplayStatus positionPvphq = TiersClient.DisplayStatus.OFF;
-        TiersClient.DisplayStatus positionMcpvp = TiersClient.DisplayStatus.OFF;
-        TiersClient.DisplayStatus positionMinemen = TiersClient.DisplayStatus.OFF;
+        TiersClient.DisplayStatus positionPvphq = TiersClient.DisplayStatus.RIGHT;
+        TiersClient.DisplayStatus positionMcpvp = TiersClient.DisplayStatus.RIGHT;
+        TiersClient.DisplayStatus positionMinemen = TiersClient.DisplayStatus.RIGHT;
         TiersClient.ModesTierDisplay displayMode = TiersClient.displayMode;
         Icons.Type activeIcons = TiersClient.activeIcons;
 
@@ -62,6 +62,7 @@ public class ConfigManager {
         TiersClient.DisplayStatus positionSubtiers = TiersClient.positionSubtiers;
         Mode activeSubtiersMode = TiersClient.activeSubtiersMode;
 
+        boolean extraTierPositionsConfigured;
         String version;
     }
 
@@ -90,6 +91,12 @@ public class ConfigManager {
         ExtraTierProviders.setMcpvpEnabled(config.mcpvpEnabled);
         ExtraTierProviders.setMinemenEnabled(config.minemenEnabled);
         ExtraTierProviders.setColors(config.pvphqColor, config.mcpvpColor, config.minemenColor);
+        if (!config.extraTierPositionsConfigured) {
+            TiersClient.positionPvphq = TiersClient.DisplayStatus.RIGHT;
+            TiersClient.positionMcpvp = TiersClient.DisplayStatus.RIGHT;
+            TiersClient.positionMinemen = TiersClient.DisplayStatus.RIGHT;
+            config.extraTierPositionsConfigured = true;
+        }
         if (config.positionPvphq != null) TiersClient.positionPvphq = config.positionPvphq;
         if (config.positionMcpvp != null) TiersClient.positionMcpvp = config.positionMcpvp;
         if (config.positionMinemen != null) TiersClient.positionMinemen = config.positionMinemen;
@@ -186,6 +193,7 @@ public class ConfigManager {
         config.mcpvpColor = ExtraTierProviders.getMcpvpColor();
         config.minemenColor = ExtraTierProviders.getMinemenColor();
         config.positionPvphq = TiersClient.positionPvphq;
+        config.extraTierPositionsConfigured = true;
         config.positionMcpvp = TiersClient.positionMcpvp;
         config.positionMinemen = TiersClient.positionMinemen;
         config.displayMode = TiersClient.displayMode;
