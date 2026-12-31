@@ -199,7 +199,7 @@ public final class ExtraTierProviders {
             if (data == null)
                 return "";
             String bestTier = findMcpvpTier(data, name);
-            return bestTier == null ? "" : withKit(bestTier, "");
+            return bestTier == null ? "" : bestTier;
         });
     }
 
@@ -236,12 +236,16 @@ public final class ExtraTierProviders {
     }
 
     private static String findMcpvpTier(JsonElement element, String playerName) {
+        return findMcpvpTier(element, playerName, "");
+    }
+
+    private static String findMcpvpTier(JsonElement element, String playerName, String parentKey) {
         if (element == null || element.isJsonNull())
             return null;
 
         if (element.isJsonArray()) {
             for (JsonElement child : element.getAsJsonArray()) {
-                String found = findMcpvpTier(child, playerName);
+                String found = findMcpvpTier(child, playerName, parentKey);
                 if (found != null)
                     return found;
             }
@@ -256,7 +260,7 @@ public final class ExtraTierProviders {
         if (name != null && name.equalsIgnoreCase(playerName)) {
             String tier = bestTierIn(object);
             if (tier != null)
-                return tier;
+                return withKit(tier, parentKey);
         }
 
         for (String key : object.keySet()) {
@@ -264,9 +268,9 @@ public final class ExtraTierProviders {
             if (key.equalsIgnoreCase(playerName)) {
                 String tier = bestTierIn(child);
                 if (tier != null)
-                    return tier;
+                    return withKit(tier, parentKey);
             }
-            String found = findMcpvpTier(child, playerName);
+            String found = findMcpvpTier(child, playerName, key);
             if (found != null)
                 return found;
         }
@@ -330,7 +334,7 @@ public final class ExtraTierProviders {
                             }
                         }
                     }
-                    return bestTier == null ? "" : bestTier;
+                    return bestTier == null ? "" : withKit(bestTier, bestKit);
                 });
     }
 
