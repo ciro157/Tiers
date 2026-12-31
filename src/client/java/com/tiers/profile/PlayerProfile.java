@@ -356,19 +356,19 @@ public class PlayerProfile {
         toAppendLeft = Component.empty();
 
         if (positionMCTiers == DisplayStatus.RIGHT)
-            toAppendRight = updateProfileNameRight(profileMCTiers, activeMCTiersMode);
+            toAppendRight = toAppendRight.copy().append(updateProfileNameRight(profileMCTiers, activeMCTiersMode));
         else if (positionMCTiers == DisplayStatus.LEFT)
-            toAppendLeft = updateProfileNameLeft(profileMCTiers, activeMCTiersMode);
+            toAppendLeft = toAppendLeft.copy().append(updateProfileNameLeft(profileMCTiers, activeMCTiersMode));
 
         if (positionPvPTiers == DisplayStatus.RIGHT)
-            toAppendRight = updateProfileNameRight(profilePvPTiers, activePvPTiersMode);
+            toAppendRight = toAppendRight.copy().append(updateProfileNameRight(profilePvPTiers, activePvPTiersMode));
         else if (positionPvPTiers == DisplayStatus.LEFT)
-            toAppendLeft = updateProfileNameLeft(profilePvPTiers, activePvPTiersMode);
+            toAppendLeft = toAppendLeft.copy().append(updateProfileNameLeft(profilePvPTiers, activePvPTiersMode));
 
         if (positionSubtiers == DisplayStatus.RIGHT)
-            toAppendRight = updateProfileNameRight(profileSubtiers, activeSubtiersMode);
+            toAppendRight = toAppendRight.copy().append(updateProfileNameRight(profileSubtiers, activeSubtiersMode));
         else if (positionSubtiers == DisplayStatus.LEFT)
-            toAppendLeft = updateProfileNameLeft(profileSubtiers, activeSubtiersMode);
+            toAppendLeft = toAppendLeft.copy().append(updateProfileNameLeft(profileSubtiers, activeSubtiersMode));
 
         Component pvphqTag = ExtraTierProviders.getProviderTag(extraTierTags, 0);
         Component mcpvpTag = ExtraTierProviders.getProviderTag(extraTierTags, 1);
