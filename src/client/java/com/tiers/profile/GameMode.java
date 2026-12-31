@@ -145,9 +145,23 @@ public class GameMode {
     }
 
     public static int getTierColor(String tier) {
-        if (tier.contains("R"))
+        String normalized = tier.toLowerCase(Locale.ROOT);
+        if (normalized.contains("r"))
             return ColorControl.getColor("retired");
-        return ColorControl.getColor(tier.toLowerCase(Locale.ROOT));
+
+        // Mid tiers use the midpoint between the matching high and low tier
+        // colors in the currently selected Tiers palette.
+        if (normalized.matches("mt[1-5]")) {
+            String number = normalized.substring(2);
+            int high = ColorControl.getColor("ht" + number);
+            int low = ColorControl.getColor("lt" + number);
+            int red = (((high >> 16) & 0xFF) + ((low >> 16) & 0xFF)) / 2;
+            int green = (((high >> 8) & 0xFF) + ((low >> 8) & 0xFF)) / 2;
+            int blue = ((high & 0xFF) + (low & 0xFF)) / 2;
+            return (red << 16) | (green << 8) | blue;
+        }
+
+        return ColorControl.getColor(normalized);
     }
 
     @Override
