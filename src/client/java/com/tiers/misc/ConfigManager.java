@@ -44,6 +44,12 @@ public class ConfigManager {
         boolean pvphqEnabled = true;
         boolean mcpvpEnabled = true;
         boolean minemenEnabled = true;
+        int pvphqColor = 0x55DDEE;
+        int mcpvpColor = 0xFFB84D;
+        int minemenColor = 0xC58BFF;
+        TiersClient.DisplayStatus positionPvphq = TiersClient.DisplayStatus.OFF;
+        TiersClient.DisplayStatus positionMcpvp = TiersClient.DisplayStatus.OFF;
+        TiersClient.DisplayStatus positionMinemen = TiersClient.DisplayStatus.OFF;
         TiersClient.ModesTierDisplay displayMode = TiersClient.displayMode;
         Icons.Type activeIcons = TiersClient.activeIcons;
 
@@ -83,6 +89,10 @@ public class ConfigManager {
         ExtraTierProviders.setPvphqEnabled(config.pvphqEnabled);
         ExtraTierProviders.setMcpvpEnabled(config.mcpvpEnabled);
         ExtraTierProviders.setMinemenEnabled(config.minemenEnabled);
+        ExtraTierProviders.setColors(config.pvphqColor, config.mcpvpColor, config.minemenColor);
+        if (config.positionPvphq != null) TiersClient.positionPvphq = config.positionPvphq;
+        if (config.positionMcpvp != null) TiersClient.positionMcpvp = config.positionMcpvp;
+        if (config.positionMinemen != null) TiersClient.positionMinemen = config.positionMinemen;
 
         if (Arrays.stream(TiersClient.ModesTierDisplay.values()).toList().contains(config.displayMode))
             TiersClient.displayMode = config.displayMode;
@@ -172,6 +182,12 @@ public class ConfigManager {
         config.pvphqEnabled = ExtraTierProviders.isPvphqEnabled();
         config.mcpvpEnabled = ExtraTierProviders.isMcpvpEnabled();
         config.minemenEnabled = ExtraTierProviders.isMinemenEnabled();
+        config.pvphqColor = ExtraTierProviders.getPvphqColor();
+        config.mcpvpColor = ExtraTierProviders.getMcpvpColor();
+        config.minemenColor = ExtraTierProviders.getMinemenColor();
+        config.positionPvphq = TiersClient.positionPvphq;
+        config.positionMcpvp = TiersClient.positionMcpvp;
+        config.positionMinemen = TiersClient.positionMinemen;
         config.displayMode = TiersClient.displayMode;
         config.activeIcons = TiersClient.activeIcons;
 
@@ -199,6 +215,10 @@ public class ConfigManager {
         ExtraTierProviders.setPvphqEnabled(true);
         ExtraTierProviders.setMcpvpEnabled(true);
         ExtraTierProviders.setMinemenEnabled(true);
+        ExtraTierProviders.setColors(0x55DDEE, 0xFFB84D, 0xC58BFF);
+        TiersClient.positionPvphq = TiersClient.DisplayStatus.OFF;
+        TiersClient.positionMcpvp = TiersClient.DisplayStatus.OFF;
+        TiersClient.positionMinemen = TiersClient.DisplayStatus.OFF;
         TiersClient.displayMode = DEFAULT_CONFIG.displayMode;
         TiersClient.activeIcons = DEFAULT_CONFIG.activeIcons;
 
