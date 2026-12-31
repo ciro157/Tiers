@@ -63,6 +63,7 @@ public class TiersClient implements ClientModInitializer {
     public static final HashMap<String, PlayerProfile> readyPlayerProfiles = new HashMap<>();
     public static final HttpClient httpClient = HttpClient.newHttpClient();
     public static int cacheVersion;
+    private static String trackedLocalPlayerName;
     public static volatile boolean cachesDirty = false;
 
     public static boolean toggleMod = true;
@@ -116,6 +117,18 @@ public class TiersClient implements ClientModInitializer {
 
         ResourceLoader.get(PackType.CLIENT_RESOURCES).registerReloadListener(Identifier.parse("tiers"), new ColorLoader());
         ClientTickEvents.END_CLIENT_TICK.register(TiersClient::checkKeys);
+        // Keep the local player's profile at the front of the queue so its
+        // existing nametag/text-display render path can receive the same tier replacement.
+        ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
+            if (!toggleMod || minecraft.player == null)
+                return;
+
+            String localPlayerName = minecraft.player.getScoreboardName();
+            if (!localPlayerName.equals(trackedLocalPlayerName)) {
+                trackedLocalPlayerName = localPlayerName;
+                addGetPlayer(localPlayerName, true);
+            }
+        });
         ClientTickEvents.END_CLIENT_TICK.register(minecraft -> {
             if (toggleAutoKitDetect && toggleMod)
                 InventoryChecker.checkInventory(minecraft, false);
@@ -491,6 +504,7 @@ public class TiersClient implements ClientModInitializer {
     }
 
     public static void clearCache(boolean start) {
+        trackedLocalPlayerName = null;
         playerProfiles.clear();
         readyPlayerProfiles.clear();
         PlayerProfileQueue.clearQueue();
