@@ -96,13 +96,16 @@ public final class ExtraTierProviders {
         String normalized = kit.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");
         return switch (normalized) {
             case "crystal", "crystalpvp" -> Mode.PVPTIERS_CRYSTAL;
-            case "sword" -> Mode.PVPTIERS_SWORD;
+            // PVPHQ kit names are normalized by removing spaces and punctuation.
+            // Spear has no dedicated glyph in the bundled font, so use the closest
+            // existing melee icon rather than silently omitting the icon.
+            case "sword", "spear" -> Mode.PVPTIERS_SWORD;
             case "uhc", "shieldlessuhc" -> Mode.PVPTIERS_UHC;
-            case "pot", "potion", "netheritepotion", "diamondpotion", "nethpot" -> Mode.PVPTIERS_NETH_POT;
-            case "smp", "diamondsmp", "customsmp" -> Mode.PVPTIERS_SMP;
+            case "pot", "potion", "netheritepot", "diamondpot", "diamondpotion", "nethpot" -> Mode.PVPTIERS_NETH_POT;
+            case "smp", "diamondsmp", "customsmp", "moneysmp" -> Mode.PVPTIERS_SMP;
             case "axe" -> Mode.PVPTIERS_AXE;
             case "mace", "spearmace", "fireballmace" -> Mode.PVPTIERS_MACE;
-            case "spear elytra", "spearelytra", "elytra" -> Mode.SUBTIERS_ELYTRA;
+            case "spearelytra", "elytra" -> Mode.SUBTIERS_ELYTRA;
             case "creeper" -> Mode.SUBTIERS_CREEPER;
             case "manhunt" -> Mode.SUBTIERS_MANHUNT;
             default -> null;
