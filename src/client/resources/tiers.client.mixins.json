@@ -5,6 +5,7 @@
   "client": [
     "AddRenderedPlayersClientMixin",
     "ModifyNametagsClientMixin",
+    "ShowOwnNametagClientMixin",
     "ModifyTextDisplaysClientMixin",
     "ModifyTabClientMixin",
     "ModifyChatClientMixin",
