@@ -71,6 +71,12 @@ public class ConfigScreen extends Screen {
     private Button togglePvphq;
     private Button toggleMcpvp;
     private Button toggleMinemen;
+    private Button positionPvphqButton;
+    private Button positionMcpvpButton;
+    private Button positionMinemenButton;
+    private Button colorPvphqButton;
+    private Button colorMcpvpButton;
+    private Button colorMinemenButton;
     private boolean buttonsReady;
 
     private int centerX;
@@ -157,6 +163,12 @@ public class ConfigScreen extends Screen {
         activeRightMode.setPosition(centerX + 90 + 4, distance + 75);
         activeLeftMode.setPosition(centerX - 90 - 20 - 4, distance + 75);
         enableOwnProfile.setPosition(width - 20 - 5 - 88 - 4, height - 20 - 5);
+        positionPvphqButton.setPosition(centerX - 150, distance + 200);
+        colorPvphqButton.setPosition(centerX - 48, distance + 200);
+        positionMcpvpButton.setPosition(centerX - 150, distance + 225);
+        colorMcpvpButton.setPosition(centerX - 48, distance + 225);
+        positionMinemenButton.setPosition(centerX - 150, distance + 250);
+        colorMinemenButton.setPosition(centerX - 48, distance + 250);
 
         updateVisibilities();
     }
@@ -256,6 +268,13 @@ public class ConfigScreen extends Screen {
             button.setMessage(Component.literal("Minemen: " + (ExtraTierProviders.isMinemenEnabled() ? "ON" : "OFF")));
             ConfigManager.saveConfig();
         }).bounds(centerX + 54, distance + 175, 96, 20).build();
+
+        positionPvphqButton = Button.builder(providerPositionLabel("PVPHQ", TiersClient.positionPvphq), button -> { TiersClient.positionPvphq = nextPosition(TiersClient.positionPvphq); button.setMessage(providerPositionLabel("PVPHQ", TiersClient.positionPvphq)); ConfigManager.saveConfig(); }).bounds(centerX - 150, distance + 200, 96, 20).build();
+        colorPvphqButton = Button.builder(Component.literal("Color"), button -> { ExtraTierProviders.cyclePvphqColor(); ConfigManager.saveConfig(); }).bounds(centerX - 48, distance + 200, 60, 20).build();
+        positionMcpvpButton = Button.builder(providerPositionLabel("MCPvP", TiersClient.positionMcpvp), button -> { TiersClient.positionMcpvp = nextPosition(TiersClient.positionMcpvp); button.setMessage(providerPositionLabel("MCPvP", TiersClient.positionMcpvp)); ConfigManager.saveConfig(); }).bounds(centerX - 150, distance + 225, 96, 20).build();
+        colorMcpvpButton = Button.builder(Component.literal("Color"), button -> { ExtraTierProviders.cycleMcpvpColor(); ConfigManager.saveConfig(); }).bounds(centerX - 48, distance + 225, 60, 20).build();
+        positionMinemenButton = Button.builder(providerPositionLabel("Minemen", TiersClient.positionMinemen), button -> { TiersClient.positionMinemen = nextPosition(TiersClient.positionMinemen); button.setMessage(providerPositionLabel("Minemen", TiersClient.positionMinemen)); ConfigManager.saveConfig(); }).bounds(centerX - 150, distance + 250, 96, 20).build();
+        colorMinemenButton = Button.builder(Component.literal("Color"), button -> { ExtraTierProviders.cycleMinemenColor(); ConfigManager.saveConfig(); }).bounds(centerX - 48, distance + 250, 60, 20).build();
 
         if (ownProfile.status == Status.READY) {
             enableOwnProfile = Button.builder(Icons.CYCLE, (buttonWidget) -> {
@@ -455,7 +474,7 @@ public class ConfigScreen extends Screen {
         updateActiveButtonsState();
         buttonsReady = true;
 
-        Stream.of(toggleMod, toggleRegion, toggleIcons, togglePeak, toggleTab, toggleChat, toggleSeparatorMode, cycleDisplayMode, autoKitDetect, togglePvphq, toggleMcpvp, toggleMinemen, clearPlayerCache, resetSettings, leftMCTiers, centerMCTiers, rightMCTiers, leftPvPTiers, centerPvPTiers, rightPvPTiers, leftSubtiers, centerSubtiers, rightSubtiers, activeRightMode, activeLeftMode, enableOwnProfile, useClassicIcons, usePvPTiersIcons, useMCTiersIcons)
+        Stream.of(toggleMod, toggleRegion, toggleIcons, togglePeak, toggleTab, toggleChat, toggleSeparatorMode, cycleDisplayMode, autoKitDetect, togglePvphq, toggleMcpvp, toggleMinemen, positionPvphqButton, colorPvphqButton, positionMcpvpButton, colorMcpvpButton, positionMinemenButton, colorMinemenButton, clearPlayerCache, resetSettings, leftMCTiers, centerMCTiers, rightMCTiers, leftPvPTiers, centerPvPTiers, rightPvPTiers, leftSubtiers, centerSubtiers, rightSubtiers, activeRightMode, activeLeftMode, enableOwnProfile, useClassicIcons, usePvPTiersIcons, useMCTiersIcons)
                 .forEach(this::addRenderableWidget);
     }
 
@@ -471,6 +490,12 @@ public class ConfigScreen extends Screen {
         togglePvphq.active = TiersClient.toggleMod;
         toggleMcpvp.active = TiersClient.toggleMod;
         toggleMinemen.active = TiersClient.toggleMod;
+        positionPvphqButton.active = TiersClient.toggleMod;
+        colorPvphqButton.active = TiersClient.toggleMod;
+        positionMcpvpButton.active = TiersClient.toggleMod;
+        colorMcpvpButton.active = TiersClient.toggleMod;
+        positionMinemenButton.active = TiersClient.toggleMod;
+        colorMinemenButton.active = TiersClient.toggleMod;
         leftMCTiers.active = TiersClient.toggleMod;
         centerMCTiers.active = TiersClient.toggleMod;
         rightMCTiers.active = TiersClient.toggleMod;
@@ -501,6 +526,9 @@ public class ConfigScreen extends Screen {
             case LEFT -> leftSubtiers.active = false;
         }
     }
+
+    private static Component providerPositionLabel(String name, TiersClient.DisplayStatus position) { return Component.literal(name + ": " + position.name()); }
+    private static TiersClient.DisplayStatus nextPosition(TiersClient.DisplayStatus current) { return switch (current) { case LEFT -> TiersClient.DisplayStatus.OFF; case OFF -> TiersClient.DisplayStatus.RIGHT; case RIGHT -> TiersClient.DisplayStatus.LEFT; }; }
 
     private void updateVisibilities() {
         activeRightMode.visible = TiersClient.positionMCTiers == TiersClient.DisplayStatus.RIGHT || TiersClient.positionPvPTiers == TiersClient.DisplayStatus.RIGHT || TiersClient.positionSubtiers == TiersClient.DisplayStatus.RIGHT;
