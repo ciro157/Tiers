@@ -92,9 +92,9 @@ public class ConfigManager {
         ExtraTierProviders.setMinemenEnabled(config.minemenEnabled);
         ExtraTierProviders.setColors(config.pvphqColor, config.mcpvpColor, config.minemenColor);
         if (!config.extraTierPositionsConfigured) {
-            TiersClient.positionPvphq = TiersClient.DisplayStatus.RIGHT;
-            TiersClient.positionMcpvp = TiersClient.DisplayStatus.RIGHT;
-            TiersClient.positionMinemen = TiersClient.DisplayStatus.RIGHT;
+            config.positionPvphq = TiersClient.DisplayStatus.RIGHT;
+            config.positionMcpvp = TiersClient.DisplayStatus.RIGHT;
+            config.positionMinemen = TiersClient.DisplayStatus.RIGHT;
             config.extraTierPositionsConfigured = true;
         }
         if (config.positionPvphq != null) TiersClient.positionPvphq = config.positionPvphq;
