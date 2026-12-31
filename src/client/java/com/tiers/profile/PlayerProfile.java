@@ -373,12 +373,18 @@ public class PlayerProfile {
         Component pvphqTag = ExtraTierProviders.getProviderTag(extraTierTags, 0);
         Component mcpvpTag = ExtraTierProviders.getProviderTag(extraTierTags, 1);
         Component minemenTag = ExtraTierProviders.getProviderTag(extraTierTags, 2);
-        if (positionPvphq == DisplayStatus.LEFT) toAppendLeft = toAppendLeft.copy().append(pvphqTag);
-        else if (positionPvphq == DisplayStatus.RIGHT) toAppendRight = toAppendRight.copy().append(pvphqTag);
-        if (positionMcpvp == DisplayStatus.LEFT) toAppendLeft = toAppendLeft.copy().append(mcpvpTag);
-        else if (positionMcpvp == DisplayStatus.RIGHT) toAppendRight = toAppendRight.copy().append(mcpvpTag);
-        if (positionMinemen == DisplayStatus.LEFT) toAppendLeft = toAppendLeft.copy().append(minemenTag);
-        else if (positionMinemen == DisplayStatus.RIGHT) toAppendRight = toAppendRight.copy().append(minemenTag);
+        if (positionPvphq == DisplayStatus.LEFT && !pvphqTag.getString().isBlank())
+            toAppendLeft = toAppendLeft.copy().append(pvphqTag).append(Component.literal(" | "));
+        else if (positionPvphq == DisplayStatus.RIGHT && !pvphqTag.getString().isBlank())
+            toAppendRight = toAppendRight.copy().append(Component.literal(" | ")).append(pvphqTag);
+        if (positionMcpvp == DisplayStatus.LEFT && !mcpvpTag.getString().isBlank())
+            toAppendLeft = toAppendLeft.copy().append(mcpvpTag).append(Component.literal(" | "));
+        else if (positionMcpvp == DisplayStatus.RIGHT && !mcpvpTag.getString().isBlank())
+            toAppendRight = toAppendRight.copy().append(Component.literal(" | ")).append(mcpvpTag);
+        if (positionMinemen == DisplayStatus.LEFT && !minemenTag.getString().isBlank())
+            toAppendLeft = toAppendLeft.copy().append(minemenTag).append(Component.literal(" | "));
+        else if (positionMinemen == DisplayStatus.RIGHT && !minemenTag.getString().isBlank())
+            toAppendRight = toAppendRight.copy().append(Component.literal(" | ")).append(minemenTag);
         cachesDirty = true;
     }
 
