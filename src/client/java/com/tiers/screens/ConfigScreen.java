@@ -74,9 +74,6 @@ public class ConfigScreen extends Screen {
     private Button positionPvphqButton;
     private Button positionMcpvpButton;
     private Button positionMinemenButton;
-    private Button colorPvphqButton;
-    private Button colorMcpvpButton;
-    private Button colorMinemenButton;
     private boolean buttonsReady;
 
     private int centerX;
@@ -163,12 +160,9 @@ public class ConfigScreen extends Screen {
         activeRightMode.setPosition(centerX + 90 + 4, distance + 75);
         activeLeftMode.setPosition(centerX - 90 - 20 - 4, distance + 75);
         enableOwnProfile.setPosition(width - 20 - 5 - 88 - 4, height - 20 - 5);
-        positionPvphqButton.setPosition(centerX - 150, distance + 190);
-        colorPvphqButton.setPosition(centerX - 48, distance + 190);
-        positionMcpvpButton.setPosition(centerX - 150, distance + 212);
-        colorMcpvpButton.setPosition(centerX - 48, distance + 212);
-        positionMinemenButton.setPosition(centerX - 150, distance + 234);
-        colorMinemenButton.setPosition(centerX - 48, distance + 234);
+        positionPvphqButton.setPosition(centerX - 90, distance + 190);
+        positionMcpvpButton.setPosition(centerX - 90, distance + 212);
+        positionMinemenButton.setPosition(centerX - 90, distance + 234);
 
         updateVisibilities();
     }
@@ -269,12 +263,9 @@ public class ConfigScreen extends Screen {
             ConfigManager.saveConfig();
         }).bounds(centerX + 54, distance + 175, 96, 20).build();
 
-        positionPvphqButton = Button.builder(providerPositionLabel("PVPHQ", TiersClient.positionPvphq), button -> { TiersClient.positionPvphq = nextPosition(TiersClient.positionPvphq); button.setMessage(providerPositionLabel("PVPHQ", TiersClient.positionPvphq)); ConfigManager.saveConfig(); }).bounds(centerX - 150, distance + 190, 96, 20).build();
-        colorPvphqButton = Button.builder(colorLabel(ExtraTierProviders.getPvphqColor()), button -> { ExtraTierProviders.cyclePvphqColor(); button.setMessage(colorLabel(ExtraTierProviders.getPvphqColor())); TiersClient.updateAllTags(); ConfigManager.saveConfig(); }).bounds(centerX - 48, distance + 190, 72, 20).build();
-        positionMcpvpButton = Button.builder(providerPositionLabel("MCPvP", TiersClient.positionMcpvp), button -> { TiersClient.positionMcpvp = nextPosition(TiersClient.positionMcpvp); button.setMessage(providerPositionLabel("MCPvP", TiersClient.positionMcpvp)); ConfigManager.saveConfig(); }).bounds(centerX - 150, distance + 212, 96, 20).build();
-        colorMcpvpButton = Button.builder(colorLabel(ExtraTierProviders.getMcpvpColor()), button -> { ExtraTierProviders.cycleMcpvpColor(); button.setMessage(colorLabel(ExtraTierProviders.getMcpvpColor())); TiersClient.updateAllTags(); ConfigManager.saveConfig(); }).bounds(centerX - 48, distance + 212, 72, 20).build();
-        positionMinemenButton = Button.builder(providerPositionLabel("Minemen", TiersClient.positionMinemen), button -> { TiersClient.positionMinemen = nextPosition(TiersClient.positionMinemen); button.setMessage(providerPositionLabel("Minemen", TiersClient.positionMinemen)); ConfigManager.saveConfig(); }).bounds(centerX - 150, distance + 234, 96, 20).build();
-        colorMinemenButton = Button.builder(colorLabel(ExtraTierProviders.getMinemenColor()), button -> { ExtraTierProviders.cycleMinemenColor(); button.setMessage(colorLabel(ExtraTierProviders.getMinemenColor())); TiersClient.updateAllTags(); ConfigManager.saveConfig(); }).bounds(centerX - 48, distance + 234, 72, 20).build();
+        positionPvphqButton = Button.builder(providerPositionLabel("PVPHQ", TiersClient.positionPvphq), button -> { TiersClient.positionPvphq = nextPosition(TiersClient.positionPvphq); button.setMessage(providerPositionLabel("PVPHQ", TiersClient.positionPvphq)); ConfigManager.saveConfig(); }).bounds(centerX - 90, distance + 190, 180, 20).build();
+        positionMcpvpButton = Button.builder(providerPositionLabel("MCPvP", TiersClient.positionMcpvp), button -> { TiersClient.positionMcpvp = nextPosition(TiersClient.positionMcpvp); button.setMessage(providerPositionLabel("MCPvP", TiersClient.positionMcpvp)); ConfigManager.saveConfig(); }).bounds(centerX - 90, distance + 212, 180, 20).build();
+        positionMinemenButton = Button.builder(providerPositionLabel("Minemen", TiersClient.positionMinemen), button -> { TiersClient.positionMinemen = nextPosition(TiersClient.positionMinemen); button.setMessage(providerPositionLabel("Minemen", TiersClient.positionMinemen)); ConfigManager.saveConfig(); }).bounds(centerX - 90, distance + 234, 180, 20).build();
 
         if (ownProfile.status == Status.READY) {
             enableOwnProfile = Button.builder(Icons.CYCLE, (buttonWidget) -> {
@@ -474,7 +465,7 @@ public class ConfigScreen extends Screen {
         updateActiveButtonsState();
         buttonsReady = true;
 
-        Stream.of(toggleMod, toggleRegion, toggleIcons, togglePeak, toggleTab, toggleChat, toggleSeparatorMode, cycleDisplayMode, autoKitDetect, togglePvphq, toggleMcpvp, toggleMinemen, positionPvphqButton, colorPvphqButton, positionMcpvpButton, colorMcpvpButton, positionMinemenButton, colorMinemenButton, clearPlayerCache, resetSettings, leftMCTiers, centerMCTiers, rightMCTiers, leftPvPTiers, centerPvPTiers, rightPvPTiers, leftSubtiers, centerSubtiers, rightSubtiers, activeRightMode, activeLeftMode, enableOwnProfile, useClassicIcons, usePvPTiersIcons, useMCTiersIcons)
+        Stream.of(toggleMod, toggleRegion, toggleIcons, togglePeak, toggleTab, toggleChat, toggleSeparatorMode, cycleDisplayMode, autoKitDetect, togglePvphq, toggleMcpvp, toggleMinemen, positionPvphqButton, positionMcpvpButton, positionMinemenButton, clearPlayerCache, resetSettings, leftMCTiers, centerMCTiers, rightMCTiers, leftPvPTiers, centerPvPTiers, rightPvPTiers, leftSubtiers, centerSubtiers, rightSubtiers, activeRightMode, activeLeftMode, enableOwnProfile, useClassicIcons, usePvPTiersIcons, useMCTiersIcons)
                 .forEach(this::addRenderableWidget);
     }
 
@@ -491,11 +482,8 @@ public class ConfigScreen extends Screen {
         toggleMcpvp.active = TiersClient.toggleMod;
         toggleMinemen.active = TiersClient.toggleMod;
         positionPvphqButton.active = TiersClient.toggleMod;
-        colorPvphqButton.active = TiersClient.toggleMod;
         positionMcpvpButton.active = TiersClient.toggleMod;
-        colorMcpvpButton.active = TiersClient.toggleMod;
         positionMinemenButton.active = TiersClient.toggleMod;
-        colorMinemenButton.active = TiersClient.toggleMod;
         leftMCTiers.active = TiersClient.toggleMod;
         centerMCTiers.active = TiersClient.toggleMod;
         rightMCTiers.active = TiersClient.toggleMod;
@@ -528,7 +516,6 @@ public class ConfigScreen extends Screen {
     }
 
     private static Component providerPositionLabel(String name, TiersClient.DisplayStatus position) { return Component.literal(name + ": " + position.name()); }
-    private static Component colorLabel(int color) { return Component.literal(String.format(java.util.Locale.ROOT, "#%06X", color & 0xFFFFFF)); }
     private static TiersClient.DisplayStatus nextPosition(TiersClient.DisplayStatus current) { return switch (current) { case LEFT -> TiersClient.DisplayStatus.OFF; case OFF -> TiersClient.DisplayStatus.RIGHT; case RIGHT -> TiersClient.DisplayStatus.LEFT; }; }
 
     private void updateVisibilities() {
